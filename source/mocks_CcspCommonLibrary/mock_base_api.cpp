@@ -262,28 +262,25 @@ extern "C" void Notify_change(char *event_name, void *new_value)
     (void)new_value;
 }
 
+extern "C" int CosaGetParamValueString(char *param_name, char *buffer, unsigned long *size)
+{
+    (void)param_name;
+    (void)buffer;
+    (void)size;
+    return -1;
+}
+
 /*
- * RDKBDEV-3702 / RDKBDEV-3490: TAD CcspTandD_Dml_Test links cosa_ip_dml.c without
- * BbhmUdpEchoPlus / cosa_apis_ip_priv. Stub the same way as Notify_change.
+ * RDKBDEV-3702: TAD CcspTandD_Dml_Test links cosa_ip_dml.c without BbhmUdpEchoPlus.
+ * Stub UDPEchoPlus globals the same way as Notify_change. Speedtest helpers stay
+ * in cosa_apis_ip_priv.c (kept on the gtest SOURCES list).
  */
 #include <pthread.h>
-#include <string.h>
 
 extern "C" {
 
 void *g_UdpEchoPlusObj = NULL;
 pthread_mutex_t UdpEchoPlusDiagMutex = PTHREAD_MUTEX_INITIALIZER;
 pthread_cond_t  UdpEchoPlusDiagCond  = PTHREAD_COND_INITIALIZER;
-
-BOOL g_Tr143SpeedTestTestUsable = TRUE;
-
-void getDiagnosticState(unsigned int DiagType, char *DiagState)
-{
-    (void)DiagType;
-    if (DiagState == NULL)
-        return;
-    strncpy(DiagState, "None", 32);
-    DiagState[31] = '\0';
-}
 
 }
