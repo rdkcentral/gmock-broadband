@@ -617,6 +617,24 @@ extern "C" int IsValid_ULAAddress(const char *address) {
     return g_utopiaMock->IsValid_ULAAddress(address);
 }
 
+extern "C" int IsValidInterfaceName(const char *if_name, size_t length)
+{
+    if (!g_utopiaMock)
+    {
+        return 0;
+    }
+    return g_utopiaMock->IsValidInterfaceName(if_name, length);
+}
+
+extern "C" int IsValidIPv4Addr(char *ip_addr_string)
+{
+    if (!g_utopiaMock)
+    {
+        return 0;
+    }
+    return g_utopiaMock->IsValidIPv4Addr(ip_addr_string);
+}
+
 extern "C" int sysctl_iface_set(const char *path, const char *ifname, const char *content)
 {
         if (!g_utopiaMock)
