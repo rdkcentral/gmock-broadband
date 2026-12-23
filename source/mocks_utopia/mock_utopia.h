@@ -105,6 +105,8 @@ class utopiaInterface
         virtual int pid_of(const char *name, const char *keyword) = 0;
         virtual int serv_can_stop(int sefd, token_t tok, const char *servname) = 0;
         virtual int IsValid_ULAAddress(const char *address) = 0;
+        virtual int IsValidInterfaceName(const char *if_name, size_t length) = 0;
+        virtual int IsValidIPv4Addr(char *ip_addr_string) = 0;
 	virtual int sysctl_iface_set(const char *, const char *, const char *)=0;
         virtual int iface_get_ipv4addr(const char *ifname, char *ipv4Addr, size_t size) = 0;
         virtual int is_iface_present(const char *ifname) = 0;
@@ -183,6 +185,8 @@ class utopiaMock: public utopiaInterface
         MOCK_METHOD2(pid_of, int(const char *, const char *));
         MOCK_METHOD3(serv_can_stop, int(int, token_t, const char *));
         MOCK_METHOD1(IsValid_ULAAddress, int(const char *));
+        MOCK_METHOD2(IsValidInterfaceName, int(const char *, size_t));
+        MOCK_METHOD1(IsValidIPv4Addr, int(char *));
 	MOCK_METHOD3(sysctl_iface_set,int(const char *, const char *, const char *));
         MOCK_METHOD3(iface_get_ipv4addr, int(const char *, char *, size_t));
         MOCK_METHOD1(is_iface_present, int(const char *));
