@@ -164,6 +164,13 @@ log "INFO" "All glibconfig header files have been successfully copied to $HOME/u
 if [ -d "docker_scripts/common_headers" ]; then
     log "INFO" "Start Copying common headers into $HOME/usr/include/rdkb"
     cp docker_scripts/common_headers/*.h $HOME/usr/include/rdkb
+    # CcspCommonLibrary ansc_wrapper_base.h includes "linux/user_time.h". Flattened
+    # dependency installs also leave user_time.h under include/rdkb/linux/, so the
+    # flat common_headers copy alone is not enough — refresh every installed copy.
+    for hdr in docker_scripts/common_headers/*.h; do
+        base=$(basename "$hdr")
+        find "$HOME/usr/include/rdkb" -type f -name "$base" -exec cp "$hdr" {} \;
+    done
 else
     log "ERROR" "common_headers directory not found in docker_scripts"
 fi

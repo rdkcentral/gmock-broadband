@@ -269,3 +269,18 @@ extern "C" int CosaGetParamValueString(char *param_name, char *buffer, unsigned 
     (void)size;
     return -1;
 }
+
+/*
+ * RDKBDEV-3702: TAD CcspTandD_Dml_Test links cosa_ip_dml.c without BbhmUdpEchoPlus.
+ * Stub UDPEchoPlus globals the same way as Notify_change. Speedtest helpers stay
+ * in cosa_apis_ip_priv.c (kept on the gtest SOURCES list).
+ */
+#include <pthread.h>
+
+extern "C" {
+
+void *g_UdpEchoPlusObj = NULL;
+pthread_mutex_t UdpEchoPlusDiagMutex = PTHREAD_MUTEX_INITIALIZER;
+pthread_cond_t  UdpEchoPlusDiagCond  = PTHREAD_COND_INITIALIZER;
+
+}
