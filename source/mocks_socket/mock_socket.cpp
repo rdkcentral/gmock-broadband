@@ -50,6 +50,33 @@ extern "C" int connect(int sockfd, const struct sockaddr* addr, socklen_t len)
     return g_socketMock->connect(sockfd, addr, len);
 }
 
+extern "C" int setsockopt(int sockfd, int level, int optname, const void* optval, socklen_t optlen)
+{
+    if (!g_socketMock)
+    {
+        return -1;
+    }
+    return g_socketMock->setsockopt(sockfd, level, optname, optval, optlen);
+}
+
+extern "C" int getsockopt(int sockfd, int level, int optname, void* optval, socklen_t* optlen)
+{
+    if (!g_socketMock)
+    {
+        return -1;
+    }
+    return g_socketMock->getsockopt(sockfd, level, optname, optval, optlen);
+}
+
+extern "C" ssize_t send(int sockfd, const void* buf, size_t len, int flags)
+{
+    if (!g_socketMock)
+    {
+        return -1;
+    }
+    return g_socketMock->send(sockfd, buf, len, flags);
+}
+
 extern "C" ssize_t recv(int sockfd, void *buf, size_t len, int flags)
 {
     if (!g_socketMock)
@@ -57,4 +84,13 @@ extern "C" ssize_t recv(int sockfd, void *buf, size_t len, int flags)
         return -1;
     }
     return g_socketMock->recv(sockfd, buf, len, flags);
+}
+
+extern "C" int poll(struct pollfd* fds, nfds_t nfds, int timeout)
+{
+    if (!g_socketMock)
+    {
+        return -1;
+    }
+    return g_socketMock->poll(fds, nfds, timeout);
 }
