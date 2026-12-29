@@ -19,6 +19,9 @@
 
 #include <gtest/gtest.h>
 #include <gmock/gmock.h>
+#include <poll.h>
+#include <sys/socket.h>
+#include <sys/types.h>
 
 class SocketInterface
 {
@@ -27,7 +30,11 @@ class SocketInterface
         virtual int socket(int, int, int) = 0;
         virtual int close(int) = 0;
         virtual int connect(int, const struct sockaddr*, socklen_t) = 0;
+        virtual int setsockopt(int, int, int, const void*, socklen_t) = 0;
+        virtual int getsockopt(int, int, int, void*, socklen_t*) = 0;
+        virtual ssize_t send(int, const void*, size_t, int) = 0;
         virtual ssize_t recv(int, void*, size_t, int) = 0;
+        virtual int poll(struct pollfd*, nfds_t, int) = 0;
 };	
 
 class SocketMock : public SocketInterface
@@ -37,6 +44,10 @@ class SocketMock : public SocketInterface
         MOCK_METHOD3(socket, int(int, int, int));
         MOCK_METHOD1(close, int(int));
         MOCK_METHOD3(connect, int(int, const struct sockaddr*, socklen_t));
+        MOCK_METHOD5(setsockopt, int(int, int, int, const void*, socklen_t));
+        MOCK_METHOD5(getsockopt, int(int, int, int, void*, socklen_t*));
+        MOCK_METHOD4(send, ssize_t(int, const void*, size_t, int));
         MOCK_METHOD4(recv, ssize_t(int, void*, size_t, int));
+        MOCK_METHOD3(poll, int(struct pollfd*, nfds_t, int));
 
 };
